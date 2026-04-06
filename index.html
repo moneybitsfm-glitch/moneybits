@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Bits — La finanza alla portata di tutti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --teal:    #0e9b8a;
+      --teal-dark: #0a7a6d;
+      --teal-pale: #e6f5f3;
+      --yellow:  #FFD84D;
+      --yellow-dark: #f0c000;
+      --green:   #4ecb71;
+      --cream:   #faf7f2;
+      --ink:     #1a1a18;
+      --ink-mid: #3d3d38;
+      --ink-light: #7a7a72;
+      --border:  #e2ddd6;
+      --white:   #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(250,247,242,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -.02em;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+
+    .nav-logo span {
+      display: inline-block;
+      background: var(--yellow);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: .75rem;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      letter-spacing: .01em;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: var(--teal); }
+
+    .nav-cta {
+      background: var(--teal) !important;
+      color: var(--white) !important;
+      padding: .5rem 1.1rem;
+      border-radius: 6px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 80px clamp(1.5rem, 5vw, 4rem) 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* big decorative circle */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -120px; top: 50%;
+      transform: translateY(-50%);
+      width: 620px; height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,155,138,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--teal);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: 1.075rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-mid);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--teal);
+      color: var(--white);
+      font-weight: 500;
+      font-size: .95rem;
+      padding: .85rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      letter-spacing: .01em;
+    }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--ink-mid);
+      font-weight: 500;
+      font-size: .95rem;
+      padding: .85rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      margin-top: .25rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* ─── HERO VISUAL ─── */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .podcast-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 60px rgba(14,155,138,.12), 0 2px 12px rgba(0,0,0,.06);
+      width: 340px;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      background: var(--teal-pale);
+      color: var(--teal);
+      padding: .3rem .7rem;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-episode-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--ink-light);
+      margin-bottom: .4rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 36px;
+      margin-bottom: 1.25rem;
+    }
+
+    .waveform span {
+      display: block;
+      width: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      animation: wave 1.4s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%,100% { transform: scaleY(1); }
+      50%      { transform: scaleY(.3); }
+    }
+
+    .waveform span:nth-child(2)  { animation-delay: .1s; }
+    .waveform span:nth-child(3)  { animation-delay: .2s; }
+    .waveform span:nth-child(4)  { animation-delay: .3s; }
+    .waveform span:nth-child(5)  { animation-delay: .2s; }
+    .waveform span:nth-child(6)  { animation-delay: .1s; }
+    .waveform span:nth-child(7)  { animation-delay: .25s; }
+    .waveform span:nth-child(8)  { animation-delay: .35s; }
+    .waveform span:nth-child(9)  { animation-delay: .15s; }
+    .waveform span:nth-child(10) { animation-delay: .05s; }
+    .waveform span:nth-child(11) { animation-delay: .28s; }
+    .waveform span:nth-child(12) { animation-delay: .18s; }
+
+    /* dynamic heights */
+    .waveform span:nth-child(1)  { height: 60%; }
+    .waveform span:nth-child(2)  { height: 90%; }
+    .waveform span:nth-child(3)  { height: 40%; }
+    .waveform span:nth-child(4)  { height: 75%; }
+    .waveform span:nth-child(5)  { height: 55%; }
+    .waveform span:nth-child(6)  { height: 100%;}
+    .waveform span:nth-child(7)  { height: 65%; }
+    .waveform span:nth-child(8)  { height: 45%; }
+    .waveform span:nth-child(9)  { height: 80%; }
+    .waveform span:nth-child(10) { height: 30%; }
+    .waveform span:nth-child(11) { height: 70%; }
+    .waveform span:nth-child(12) { height: 50%; }
+
+    .card-progress-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .card-progress-fill {
+      height: 100%;
+      width: 42%;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+
+    .card-time {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--ink-light);
+    }
+
+    /* floating chip decorations */
+    .chip {
+      position: absolute;
+      background: var(--yellow);
+      border-radius: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      font-weight: 500;
+      padding: .4rem .85rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+      white-space: nowrap;
+      color: var(--ink);
+    }
+    .chip-1 { top: -20px; right: 10px; transform: rotate(4deg); }
+    .chip-2 {
+      bottom: 10px; left: -28px;
+      transform: rotate(-3deg);
+      background: var(--green);
+    }
+
+    /* ─── SECTION SKELETON ─── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--teal);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-mid);
+      max-width: 560px;
+    }
+
+    /* ─── WHY SECTION ─── */
+    .why-section {
+      background: var(--teal);
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+
+    .why-section .section-label { color: var(--yellow); }
+    .why-section .section-label::before { background: var(--yellow); }
+    .why-section .section-title { color: var(--white); }
+    .why-section .section-desc { color: rgba(255,255,255,.75); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3.5rem;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,.08);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .25s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.13); }
+
+    .why-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: .75rem;
+      line-height: 1.3;
+    }
+
+    .why-card p {
+      font-size: .9rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(255,255,255,.72);
+    }
+
+    /* accent line */
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .why-card:hover::before { transform: scaleX(1); }
+
+    /* ─── EPISODES ─── */
+    .episodes-section { padding: 6rem 0; }
+
+    .episodes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .episode-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1.5px solid var(--border);
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .episode-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 8px 32px rgba(14,155,138,.1);
+      transform: translateY(-3px);
+    }
+
+    .ep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .ep-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--ink-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .ep-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      font-weight: 500;
+      padding: .2rem .55rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .ep-tag.express {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .ep-tag.main {
+      background: var(--teal-pale);
+      color: var(--teal);
+    }
+
+    .episode-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: .6rem;
+    }
+
+    .ep-hook {
+      font-size: .83rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .ep-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ep-duration {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--ink-light);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .ep-listen {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      transition: gap .2s;
+    }
+    .episode-card:hover .ep-listen { gap: .55rem; }
+
+    /* ─── ABOUT STRIP ─── */
+    .about-section {
+      padding: 6rem 0;
+      background: var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-section::before {
+      content: '';
+      position: absolute;
+      left: -200px; top: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,155,138,.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-section .section-label { color: var(--yellow); }
+    .about-section .section-label::before { background: var(--yellow); }
+    .about-section .section-title { color: var(--white); }
+    .about-section .section-desc {
+      color: rgba(255,255,255,.65);
+      max-width: none;
+      margin-bottom: 2rem;
+    }
+
+    .about-quote {
+      border-left: 3px solid var(--yellow);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .about-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: rgba(255,255,255,.85);
+    }
+
+    .about-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem 1.1rem;
+      border-radius: 100px;
+      font-size: .85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.8);
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-pill:hover {
+      border-color: var(--teal);
+      color: var(--white);
+      background: rgba(14,155,138,.15);
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .about-photo-wrap img {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      filter: grayscale(8%);
+    }
+
+    /* teal accent border offset */
+    .about-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 24px;
+      border: 2px solid var(--teal);
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    /* yellow name badge overlaid on photo */
+    .about-photo-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: -1.5rem;
+      background: var(--yellow);
+      border-radius: 12px;
+      padding: .85rem 1.2rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    }
+
+    .about-photo-badge h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: .2rem;
+    }
+
+    .about-photo-badge p {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      color: var(--ink-mid);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .about-card {
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .about-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .about-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+
+    .about-card .role {
+      font-size: .83rem;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .fact-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .75rem 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+    }
+
+    .fact-row span:first-child {
+      font-size: 1rem;
+    }
+
+    /* ─── SUBSCRIBE SECTION ─── */
+    .subscribe-section {
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .subscribe-section .section-label { justify-content: center; }
+    .subscribe-section .section-title { margin: 0 auto 1rem; max-width: 600px; }
+    .subscribe-section .section-desc { margin: 0 auto 2.5rem; text-align: left; max-width: 520px; }
+
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .platform-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+
+    .platform-btn.spotify {
+      background: #1DB954;
+      color: white;
+    }
+
+    .platform-btn.instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+    }
+
+    .platform-btn.email {
+      background: var(--ink);
+      color: white;
+    }
+
+    .platform-icon {
+      width: 20px; height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .disclaimer {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: .78rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-light);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      text-align: left;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.45);
+      text-align: center;
+      padding: 2rem;
+      font-size: .8rem;
+      font-weight: 300;
+    }
+
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+
+    /* ─── ENTRY ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeUp .7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up:nth-child(1) { animation-delay: .1s; }
+    .fade-up:nth-child(2) { animation-delay: .22s; }
+    .fade-up:nth-child(3) { animation-delay: .34s; }
+
+    /* ─── SCROLL REVEAL (JS-driven) ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 100px;
+      }
+      .hero-sub { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .hero::after { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 1px; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .episodes-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      Money Bits
+      <span>Podcast</span>
+    </a>
+    <ul>
+      <li><a href="#episodes">Episodi</a></li>
+      <li><a href="#about">Chi sono</a></li>
+      <li><a href="#subscribe" class="nav-cta">Ascolta ora</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow fade-up">Il podcast di finanza personale in italiano</div>
+      <h1 class="fade-up">La finanza<br><em>alla portata</em><br>di tutti.</h1>
+      <p class="hero-sub fade-up">Ogni settimana, una storia vera per scoprire come funzionano i soldi. Senza gergo tecnico, senza promesse impossibili. Solo strumenti concreti per costruire un futuro più solido.</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://open.spotify.com" target="_blank">
+          ▶ Ascolta su Spotify
+        </a>
+        <a class="btn-ghost" href="#episodes">
+          Tutti gli episodi ↓
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Episodi</div>
+        </div>
+        <div>
+          <div class="stat-num">20'</div>
+          <div class="stat-label">Durata media</div>
+        </div>
+        <div>
+          <div class="stat-num">0€</div>
+          <div class="stat-label">Completamente gratuito</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="podcast-card">
+        <div class="chip chip-1">🎧 In riproduzione</div>
+        <div class="chip chip-2">✓ Nuovo episodio</div>
+
+        <div class="card-badge">Money Bits</div>
+        <div class="card-episode-num">Episodio 12</div>
+        <div class="card-title">I costi nascosti: commissioni e tasse</div>
+
+        <div class="waveform">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="card-progress-bar">
+          <div class="card-progress-fill"></div>
+        </div>
+        <div class="card-time">
+          <span>8:34</span>
+          <span>20:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section class="why-section" id="about-brief">
+    <div class="section-inner">
+      <div class="section-label reveal">Perché Money Bits</div>
+      <h2 class="section-title reveal">Capire la finanza<br>non dovrebbe essere difficile.</h2>
+      <p class="section-desc reveal">Money Bits nasce dall'idea che chiunque, partendo da zero, possa imparare a gestire e far crescere i propri soldi. Senza formule magiche, senza trucchi.</p>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <span class="why-icon">📖</span>
+          <h3>Storie vere come punto di partenza</h3>
+          <p>Ogni episodio apre con una storia reale — dalla Venezia medievale a Wall Street — che rende concreti i concetti finanziari più astratti.</p>
+        </div>
+        <div class="why-card reveal">
+          <span class="why-icon">🧱</span>
+          <h3>Mattone su mattone</h3>
+          <p>Il percorso è progettato per principianti assoluti. Ogni episodio costruisce sulle conoscenze dei precedenti, senza dare nulla per scontato.</p>
+        </div>
+        <div class="why-card reveal">
+          <span class="why-icon">✏️</span>
+          <h3>Esercizi pratici</h3>
+          <p>Niente teorie astratte: ogni episodio si chiude con un esercizio concreto che puoi fare senza aprire nessun conto o investire un euro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section class="episodes-section" id="episodes">
+    <div class="section-inner">
+      <div class="episodes-header">
+        <div>
+          <div class="section-label reveal">Episodi</div>
+          <h2 class="section-title reveal">Inizia il percorso</h2>
+          <p class="section-desc reveal">Dal conto corrente agli ETF, un episodio alla volta.</p>
+        </div>
+        <a class="btn-ghost reveal" href="https://open.spotify.com" target="_blank">Tutti gli episodi →</a>
+      </div>
+
+      <div class="episodes-grid">
+
+        <a class="episode-card reveal" href="ep01.html">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 01</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>Perché gli strumenti finanziari contano davvero</h3>
+          <p class="ep-hook">Come il Monopoli, la vita finanziaria ha le sue regole. Inizia qui il tuo percorso.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~10 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="ep02.html">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 02</span>
+            <span class="ep-tag express">Express</span>
+          </div>
+          <h3>I Romeo e Giulietta della finanza: tasso d'interesse e inflazione</h3>
+          <p class="ep-hook">Due forze opposte che determinano il valore reale dei tuoi soldi. Capisci l'una, capisci tutto.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~8 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 03</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>La base di tutto: conti correnti, conti deposito e liquidità</h3>
+          <p class="ep-hook">Una casa inclinata a Windsor insegna cosa succede quando le fondamenta finanziarie cedono.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~18 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 04</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>Il potere segreto di chi investe: l'interesse composto</h3>
+          <p class="ep-hook">La leggenda degli scacchi e un centesimo che raddoppia: la matematica più affascinante della finanza.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~19 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 05</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>L'equilibrio che conta: rischio e rendimento</h3>
+          <p class="ep-hook">La McLaren MP4/4 vinse 15 gare su 16 non per la velocità pura, ma per il giusto equilibrio. Come nei tuoi investimenti.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~20 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 06</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>Quando la banca sei tu: le obbligazioni</h3>
+          <p class="ep-hook">Dalla Mesopotamia del 3.000 a.C. ai BTP di oggi. Come funziona prestare denaro per guadagnare.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~18 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 07</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>Partecipa alla crescita di aziende: le azioni</h3>
+          <p class="ep-hook">Amsterdam, 1602. Nasce la prima borsa valori della storia. Oggi, con pochi click, puoi fare lo stesso.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~20 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 08</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>Non puntare tutto sullo stesso cavallo: la diversificazione</h3>
+          <p class="ep-hook">Il caso Enron: i dipendenti che persero tutto perché credevano troppo in un'unica azienda.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~18 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 09</span>
+            <span class="ep-tag express">Express</span>
+          </div>
+          <h3>Gli indici di mercato spiegati semplice</h3>
+          <p class="ep-hook">S&P 500, FTSE MIB, DAX. Cosa sono davvero questi acronimi e perché ti riguardano.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~10 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 10</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>ETF e fondi comuni: investire senza essere esperti</h3>
+          <p class="ep-hook">Nel 1976 Wall Street rise di John Bogle. Oggi il suo "errore" gestisce 500 miliardi di dollari.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~20 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 11</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>PAC: investire poco alla volta senza stress</h3>
+          <p class="ep-hook">Venezia, 1073. I mercanti usavano già il Dollar Cost Averaging. La strategia più potente per chi parte da zero.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~20 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+        <a class="episode-card reveal" href="#">
+          <div class="ep-header">
+            <span class="ep-num">Ep. 12</span>
+            <span class="ep-tag main">Principale</span>
+          </div>
+          <h3>I costi nascosti: commissioni e tasse</h3>
+          <p class="ep-hook">I professori del MIT non sapevano quanto pagavano. Tu sì, dopo questo episodio.</p>
+          <div class="ep-footer">
+            <span class="ep-duration">⏱ ~18 min</span>
+            <span class="ep-listen">Ascolta →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="section-inner">
+      <div class="about-inner">
+        <div>
+          <div class="section-label reveal">Chi c'è dietro</div>
+          <h2 class="section-title reveal">Ciao, sono Giovanni.</h2>
+          <p class="section-desc reveal">
+            Lavoro da 5 anni come trader in una banca d'investimenti a Copenaghen. Ho visto da vicino come funzionano i mercati e come le persone comuni spesso ne restino escluse — non per mancanza di intelligenza, ma per mancanza di informazioni accessibili.
+          </p>
+          <p class="section-desc reveal" style="margin-top:1rem;">
+            Money Bits nasce da questa convinzione: la finanza non è roba da esperti. È uno strumento che tutti possono imparare a usare, se qualcuno si prende la briga di spiegarla bene.
+          </p>
+
+          <div class="about-quote reveal">
+            <p>"Non risparmiare ciò che rimane dopo aver speso. Spendi ciò che rimane dopo aver risparmiato."</p>
+          </div>
+
+          <div class="about-links reveal">
+            <a class="social-pill" href="https://instagram.com/moneybits.fm" target="_blank">
+              📸 @moneybits.fm
+            </a>
+            <a class="social-pill" href="https://tiktok.com/@moneybits.fm" target="_blank">
+              🎵 TikTok
+            </a>
+            <a class="social-pill" href="/cdn-cgi/l/email-protection#274a4849425e454e535409414a67404a464e4b0944484a">
+              ✉️ Scrivimi
+            </a>
+          </div>
+        </div>
+
+        <div class="about-visual reveal">
+          <div class="about-photo-wrap">
+            <img src="giovanni.jpg" alt="Giovanni Sciortino — Money Bits" />
+            <div class="about-photo-badge">
+              <h4>Giovanni Sciortino</h4>
+              <p>Trader · Copenaghen</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section class="subscribe-section" id="subscribe">
+    <div class="section-inner">
+      <div class="section-label reveal">Ascolta ora</div>
+      <h2 class="section-title reveal">Il momento migliore<br>per iniziare è adesso.</h2>
+      <p class="section-desc reveal">Il miglior momento per imparare la finanza era 10 anni fa. Il secondo miglior momento è oggi. Trovaci su Spotify e seguici per non perderti nessun episodio.</p>
+
+      <div class="platforms reveal">
+        <a class="platform-btn spotify" href="https://open.spotify.com" target="_blank">
+          <span class="platform-icon">🎵</span>
+          Ascolta su Spotify
+        </a>
+        <a class="platform-btn instagram" href="https://instagram.com/moneybits.fm" target="_blank">
+          <span class="platform-icon">📸</span>
+          Seguici su Instagram
+        </a>
+        <a class="platform-btn email" href="/cdn-cgi/l/email-protection#137e7c7d766a717a67603d757e53747e727a7f3d707c7e">
+          <span class="platform-icon">✉️</span>
+          Scrivici
+        </a>
+      </div>
+
+      <div class="disclaimer reveal">
+        <strong>⚠️ Nota informativa</strong><br><br>
+        I contenuti di questo podcast hanno esclusivamente finalità informative e non costituiscono in alcun modo consulenza finanziaria, fiscale o di investimento. Le informazioni fornite non devono essere intese come raccomandazione o sollecitazione all'acquisto, alla vendita o alla sottoscrizione di strumenti finanziari. Prima di prendere qualsiasi decisione finanziaria, si consiglia di rivolgersi a un consulente qualificato. Giovanni Sciortino potrebbe o non potrebbe detenere investimenti negli strumenti menzionati.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Money Bits · <a href="mailto:moneybits.fm@gmail.com">moneybits.fm@gmail.com</a> · <a href="https://instagram.com/moneybits.fm" target="_blank">@moneybits.fm</a></p>
+  </footer>
+
+  <script>
+    function activateReveals() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < reveals.length; i++) {
+          reveals[i].classList.add('visible');
+        }
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var parent = entry.target.parentElement;
+            var siblings = Array.prototype.slice.call(parent.querySelectorAll('.reveal'));
+            var idx = siblings.indexOf(entry.target);
+            entry.target.style.transitionDelay = (idx * 0.08) + 's';
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      for (var j = 0; j < reveals.length; j++) {
+        observer.observe(reveals[j]);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', activateReveals);
+    } else {
+      activateReveals();
+    }
+  </script>
+
+</body>
+</html>
